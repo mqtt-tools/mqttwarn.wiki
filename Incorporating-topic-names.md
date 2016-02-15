@@ -9,9 +9,9 @@ Let's have a look into the details by means of two examples.
 
 ## Incorporate topic names into outgoing messages
 
-As a rather extreme example, consider the [OwnTracks] program (the artist formerly known as _MQTTitude_).
+As a rather extreme example, consider the [OwnTracks](http://owntracks.org) program (the artist formerly known as _MQTTitude_).
 
-When an [OwnTracks] device detects a change of a configured waypoint or geo-fence (a region monitoring a user can set up on the device), it emits a JSON payload which looks like this, on a topic name consisting of `owntracks/_username_/_deviceid_`:
+When an [OwnTracks](http://owntracks.org) device detects a change of a configured waypoint or geo-fence (a region monitoring a user can set up on the device), it emits a JSON payload which looks like this, on a topic name consisting of `owntracks/_username_/_deviceid_`:
 
 ```
 owntracks/jane/phone -m '{"_type": "location", "lat": "52.4770352" ..  "desc": "Home", "event": "leave"}'
