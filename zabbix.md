@@ -10,6 +10,9 @@ The target and topic configuration look like this:
 
 ```ini
 [config:zabbix]
+; Zabbix host with MQTT host discovery template attached
+;host = <zabbix host>
+
 targets = {
             # Trapper address   port
     't1'  : [ '172.16.153.110', 10051 ],
