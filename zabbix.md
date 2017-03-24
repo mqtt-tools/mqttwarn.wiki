@@ -61,3 +61,64 @@ def ZabbixData(topic, data, srv=None):
 The blog post [Zabbix meets MQTT](http://jpmens.net/2014/05/27/zabbix-meets-mqtt/) explains a bit of the background.
 
   [Zabbix]: http://zabbix.com
+
+------------------
+
+## Another example:
+
+We want to receive temperature and humidity values from ESP8266 devices, for instance such kind of IOT-devices:
+[http://homecircuits.eu/blog/battery-powered-esp8266-iot-logger/](http://homecircuits.eu/blog/battery-powered-esp8266-iot-logger/) or
+[https://github.com/tzapu/DeepSleepDHT22](https://github.com/tzapu/DeepSleepDHT22)
+
+As Firmware we can use:
+[https://github.com/arendst/Sonoff-Tasmota](https://github.com/arendst/Sonoff-Tasmota) or
+[https://github.com/letscontrolit/ESPEasy](https://github.com/letscontrolit/ESPEasy)
+
+then we wish to capture all data from mqtt topic like _tele/device/metric_, for instance: tele/bathroom/temperature
+
+To archieve this we add following settings to /opt/mqttwarn/mqttwarn.ini:
+```
+functions = 'samplefuncs'
+
+[config:zabbix]
+targets = {
+    't1'  : [ 'localhost', 10051 ],
+  }
+
+
+
+[tele/#]
+alldata = ZabbixData()
+targets = zabbix:t1
+```
+
+in the file /opt/mqttwarn/samplefuncs.py, we add:
+
+```
+def ZabbixData(topic, data, srv=None):
+    status_key = None
+
+    # the first part (part[0]) is always tele
+    # the second part (part[1]) is the device, the value comes from
+    # the third part (part[2]) is the name of the metric (e.g. temperature/humidity/voltage...)
+    parts = topic.split('/')
+    client = parts[1]
+    key = parts[2]
+
+    return dict(client=client, key=key, status_key=status_key)
+```
+
+After this, we need to create a host (or more hosts) in zabbix with the corresponding devicename that delivers the value ((part[1]) in samplefuncs.py). 
+At last we need to create an _item _inside the new created host:
+
+Name: You are free in create name for it, I named it mqtt_temp. 
+
+Type: _zabbix_trapper_.
+
+Key: must correspond with the third part (part[2]) in the delivered mqtt-topic, for instance _temperature_
+
+Type of information: numeric (float)
+
+That's all! After publishing a value to the topic e.g. tele/bathroom/temperature, you should be able see this value in zabbix at host named "bathroom" with the item "temperature".
+
+
