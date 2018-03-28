@@ -1,6 +1,6 @@
 A notification can be filtered (or supressed) using a custom function.
 
-An optional `filter` in our configuration file, defines the name of a function we provide, also in the configuration file, which accomplishes that.
+An optional `filter` declaration in our configuration file, defines the name of a function we provide.  The function is provided in an other file, as specified by the `functions` directive in the configuration file.
 
 ```ini
 filter = owntracks_filter()
@@ -15,4 +15,4 @@ def owntracks_filter(topic, message):
     return message.find('event') == -1
 ```
 
-This filter will suppress any messages that do not contain the `event` token.
+This filter will suppress any messages that do not contain the `event` token. This filter goes in the file specified by the functions `directive`.
