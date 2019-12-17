@@ -10,7 +10,6 @@
     * [[freeswitch]]
     * [[gss]]
     * [[http]]
-    * [[instapush]]
     * [[irccat]]
     * [[linuxnotify]]
     * [[log]]
