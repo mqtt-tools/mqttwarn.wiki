@@ -17,7 +17,7 @@ For example, you may wish to notify via [[e-mail|smtp]] and to [[Pushover]] of a
 | **f** | [file](file), [freeswitch](freeswitch) |
 | **g** | [gss](gss) |
 | **h** | [http](http) |
-| **i** | [instapush](instapush), [irccat](irccat) |
+| **i** | [irccat](irccat) |
 | **l** | [linuxnotify](linuxnotify), [log](log) |
 | **m** | [mqtt](mqtt), [mqttpub](mqttpub), [mysql](mysql), [mysql_dynamic](mysql_dynamic), [mythtv](mythtv) |
 | **n** | [nma](nma), [nntp](nntp), [nsca](nsca) |
