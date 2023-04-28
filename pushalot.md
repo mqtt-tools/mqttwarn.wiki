@@ -1,1 +1,1 @@
-Pushalot is gone.
+Pushalot was discontinued.
