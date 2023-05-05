@@ -1,9 +1,5 @@
-The `sqlite` plugin creates a table in the database file specified in the targets, and creates a schema with a single column called `payload` of type `TEXT`. _mqttwarn_ commits messages routed to such a target immediately.
+Moved to https://mqttwarn.readthedocs.io/en/latest/notifier-catalog.html#sqlite.
 
-```ini
-[config:sqlite]
-targets = {
-                   #path        #tablename
-  'demotable' : [ '/tmp/m.db',  'mqttwarn'  ]
-  }
-```
+Alternatives:
+- https://mqttwarn.readthedocs.io/en/latest/notifier-catalog.html#sqlite-json2cols
+- https://mqttwarn.readthedocs.io/en/latest/notifier-catalog.html#sqlite-timestamp
